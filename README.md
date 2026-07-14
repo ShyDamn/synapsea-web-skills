@@ -1,35 +1,38 @@
 # Synapsea Web Skills
 
-Agent skill system for autonomously building award-grade marketing/landing websites from scratch.
-Format: Claude Code plugin-compatible (skills / rules / agents), inspired by affaan-m/ECC.
+Система agent skills для автономной сборки маркетинговых и лендинговых сайтов уровня award-grade — от брифа до деплоя.
+Формат совместим с Claude Code plugin (skills / rules / agents), архитектурно вдохновлён [affaan-m/ECC](https://github.com/affaan-m/everything-claude-code).
 
-Built and maintained by **Synapsea** — proprietary methodology for autonomous, award-grade web production.
+Разработано **Synapsea**. Лицензия: [MIT](LICENSE).
 
-## Architecture
+## Архитектура
 
 ```
-skills/    Workflow + domain knowledge. Primary surface. Loaded on demand.
-rules/     Always-on quality constraints. Copy to ~/.claude/rules/ or project .claude/rules/.
-agents/    Subagents (design-reviewer) for delegated audits.
-docs/      Coverage map + tooling reference.
+skills/    Workflow и доменные знания. Основной слой, подгружается по запросу.
+rules/     Always-on ограничения качества. Копировать в ~/.claude/rules/ или .claude/rules/ проекта.
+agents/    Субагенты (design-reviewer) для делегированных аудитов.
+docs/      Карта покрытия навыков и справочник по tooling.
 ```
 
-## The pipeline (what the system does)
+## Пайплайн (что делает система)
 
-1. `website-build-workflow` — orchestrator: brief → design tokens → layout → build → motion → polish → ship
-2. `design-foundations` — typography, color (HSL), grid & hierarchy → produces tokens.css
-3. `motion-design` — CSS-first motion, library selection, scroll experiences, memory-layer moves
-4. `site-polish-qa` — the final 5%: launch checklist, micro-details, Lighthouse gates
-5. `build-playbooks` — 5 vertical archetypes: restaurant, agency, portfolio, SaaS, e-commerce
+1. `website-build-workflow` — оркестратор: brief → design tokens → layout → build → motion → polish → ship
+2. `design-foundations` — типографика, цвет (HSL), сетка и иерархия → `tokens.css`
+3. `motion-design` — CSS-first motion, выбор библиотек, scroll-опыт, memory-layer moves
+4. `site-polish-qa` — финальные 5%: launch checklist, микродетали, Lighthouse gates
+5. `build-playbooks` — 5 вертикальных архетипов: restaurant, agency, portfolio, SaaS, e-commerce
 6. `seo-aeo` — technical SEO, Core Web Vitals, schema, dual-write content, llms.txt
-7. `backend-integration` — when (not) to add a backend; Sanity, Supabase, auth, Stripe, forms/email, automation
-
-8. `asset-generation` — capability-check protocol, asset decision matrix (image/video/3D/audio), delivery gates, provenance log; pairs with `docs/TOOLING.md` (recommended MCPs/keys)
+7. `backend-integration` — когда (не) нужен backend; Sanity, Supabase, auth, Stripe, forms/email, automation
+8. `asset-generation` — capability-check protocol, матрица ассетов (image/video/3D/audio), delivery gates, provenance log; в паре с `docs/TOOLING.md` (рекомендуемые MCP и ключи)
 9. `security-hardening` — headers/CSP, secrets, input boundaries, RLS negative tests, webhook verification; gate: securityheaders.com grade A
 
-Plus: 3D/WebGL + flourish references in motion-design, reference-synthesis in design-foundations, local SEO in seo-aeo, and a full worked example in website-build-workflow.
+Дополнительно: 3D/WebGL и flourish references в motion-design, reference-synthesis в design-foundations, local SEO в seo-aeo, полный worked example в website-build-workflow.
 
-## Install (Claude Code)
+> Skills, rules и agents намеренно на **английском** — Claude точнее следует инструкциям и техническому контексту.
+
+## Установка (Claude Code)
+
+**Глобально:**
 
 ```bash
 cp -r skills/* ~/.claude/skills/synapsea/
@@ -37,8 +40,14 @@ mkdir -p ~/.claude/rules/synapsea && cp rules/*.md ~/.claude/rules/synapsea/
 cp agents/*.md ~/.claude/agents/
 ```
 
-Or project-level: `.claude/skills/`, `.claude/rules/`, `.claude/agents/`.
+**На уровне проекта:** `.claude/skills/`, `.claude/rules/`, `.claude/agents/`.
 
-## Status
+**Как plugin:** подключите репозиторий как Claude Code plugin — см. `.claude-plugin/plugin.json`.
 
-See `docs/SOURCES.md` for the full skills coverage map and roadmap.
+## Статус
+
+Полная карта покрытия навыков и roadmap — в [`docs/SOURCES.md`](docs/SOURCES.md).
+
+## Лицензия
+
+[MIT](LICENSE) © 2026 Synapsea
