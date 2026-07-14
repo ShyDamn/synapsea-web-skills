@@ -65,7 +65,6 @@ Status: ✅ shipped · ⏳ planned · ➖ out of agent scope (human-only workflo
 - `skills/security-hardening` — full security pass beyond basic launch hardening
 - `docs/TOOLING.md` — MCP/key manifest for agent capabilities
 - Capability-check protocol in `asset-generation` — agent-specific degradation when tools are missing
-- `examples/` — shipped demos built with Claude Code via this skill system (see `examples/README.md`)
 
 ## Authoring principles
 - Actionable patterns only: numeric recipes, decision matrices, code patterns, checklists
