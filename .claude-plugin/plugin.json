@@ -1,0 +1,8 @@
+{
+  "name": "synapsea-web",
+  "version": "1.0.0",
+  "description": "Autonomous award-grade website building: design foundations, motion design, polish QA, full build workflow.",
+  "author": "Synapsea",
+  "skills": "./skills",
+  "agents": "./agents"
+}
