@@ -12,6 +12,7 @@ skills/    Workflow и доменные знания. Основной слой,
 rules/     Always-on ограничения качества. Копировать в ~/.claude/rules/ или .claude/rules/ проекта.
 agents/    Субагенты (design-reviewer) для делегированных аудитов.
 docs/      Карта покрытия навыков и справочник по tooling.
+examples/  Готовые сайты, собранные по skills (демо-результаты).
 ```
 
 ## Пайплайн (что делает система)
@@ -44,18 +45,18 @@ cp agents/*.md ~/.claude/agents/
 
 **Как plugin:** подключите репозиторий как Claude Code plugin — см. `.claude-plugin/plugin.json`.
 
-## Пример результата
+## Примеры
 
-[`kovcheg/`](kovcheg/) — реальный лендинг, собранный **Claude Code** по этому набору skills.
+[`examples/`](examples/) — готовые сайты, собранные **Claude Code** по этому набору skills.
 
 | | |
 |---|---|
-| **Проект** | Ковчег — waitlist-лендинг аппаратного home-backup бокса |
+| **Демо** | [`examples/kovcheg/`](examples/kovcheg/) — waitlist-лендинг аппаратного home-backup бокса «Ковчег» |
 | **Пайплайн** | `website-build-workflow` → `design-foundations` → `motion-design` → `site-polish-qa` |
 | **Стек** | статический HTML/CSS/JS, без сборки |
-| **Запуск** | открыть [`kovcheg/index.html`](kovcheg/index.html) в браузере |
+| **Запуск** | открыть [`examples/kovcheg/index.html`](examples/kovcheg/index.html) в браузере |
 
-Скриншоты рендера — `kovcheg/preview-*.png`. Подробный разбор по фазам — [`kovcheg/README.md`](kovcheg/README.md).
+Скриншоты — `examples/kovcheg/preview-*.png`. Разбор по фазам — [`examples/kovcheg/README.md`](examples/kovcheg/README.md).
 
 ## Статус
 
