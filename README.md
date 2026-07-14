@@ -44,6 +44,19 @@ cp agents/*.md ~/.claude/agents/
 
 **Как plugin:** подключите репозиторий как Claude Code plugin — см. `.claude-plugin/plugin.json`.
 
+## Пример результата
+
+[`kovcheg/`](kovcheg/) — реальный лендинг, собранный **Claude Code** по этому набору skills.
+
+| | |
+|---|---|
+| **Проект** | Ковчег — waitlist-лендинг аппаратного home-backup бокса |
+| **Пайплайн** | `website-build-workflow` → `design-foundations` → `motion-design` → `site-polish-qa` |
+| **Стек** | статический HTML/CSS/JS, без сборки |
+| **Запуск** | открыть [`kovcheg/index.html`](kovcheg/index.html) в браузере |
+
+Скриншоты рендера — `kovcheg/preview-*.png`. Подробный разбор по фазам — [`kovcheg/README.md`](kovcheg/README.md).
+
 ## Статус
 
 Полная карта покрытия навыков и roadmap — в [`docs/SOURCES.md`](docs/SOURCES.md).

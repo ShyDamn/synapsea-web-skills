@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ковчег — домашний бэкап, который не спрашивает облако</title>
+<meta name="description" content="Аппаратный бэкап-бокс для домашней лаборатории: локальные снапшоты, проверка целостности, ноль зависимости от чужих серверов. Лист ожидания открыт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> Ковчег</div>
+    <nav>
+      <a href="#how">Как это работает</a>
+      <a href="#specs">Железо</a>
+      <a href="#wait">Лист ожидания</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Домашний бэкап · без облака</p>
+        <h1>Бэкап, который не спрашивает разрешения у чужого сервера.</h1>
+        <p class="lead">Коробка в углу комнаты, которая снимает снапшоты вашей домашней лаборатории, проверяет их целостность и молчит, пока всё в порядке.</p>
+        <div class="cta-row">
+          <a href="#wait" class="btn">Занять место в очереди</a>
+          <a href="#how" class="btn ghost">Как устроено</a>
+        </div>
+      </div>
+
+      <!-- Сигнатура: живая панель статуса -->
+      <div class="panel" role="img" aria-label="Панель статуса бэкапа: последний снапшот завершён, целостность подтверждена">
+        <div class="head"><span>ковчег · узел-01</span><span id="clock">--:--:--</span></div>
+        <div class="row"><span class="lbl">последний снапшот</span><span class="val ok">завершён</span></div>
+        <div class="row"><span class="lbl">целостность</span><span class="val ok" id="integrity">проверка…</span></div>
+        <div class="row">
+          <span class="lbl">восстановление · пробное</span><span class="val" id="restpct">0%</span>
+          <span class="bar"><i id="restbar" style="--p:0%"></i></span>
+        </div>
+        <div class="row"><span class="lbl">снапшотов хранится</span><span class="val" id="snaps">0</span></div>
+        <div class="row"><span class="lbl">объём</span><span class="val">1.24 ТБ</span></div>
+        <div class="foot"><span class="caret">журнал</span><span>rpo 15м · rto 4м</span></div>
+      </div>
+    </section>
+
+    <div class="strip reveal">
+      <span><b>3-2-1</b> из коробки</span>
+      <span><b>0</b> подписок</span>
+      <span><b>ГОСТ/AES-256</b> на диске</span>
+      <span><b>restic</b>-совместимый репозиторий</span>
+      <span><b>Ethernet + Wi-Fi</b></span>
+    </div>
+
+    <section id="how">
+      <div class="sec-head">
+        <p class="eyebrow">Три шага, дальше тишина</p>
+        <h2>Поставил в углу, подключил к сети, забыл — пока не понадобится.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="n">шаг 01</span>
+          <h3>Подключить</h3>
+          <p>Питание и Ethernet. Ковчег сам находит устройства в домашней сети и предлагает, что бэкапить: NAS, сервер, рабочую машину.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">шаг 02</span>
+          <h3>Задать ритм</h3>
+          <p>Раз в 15 минут, раз в час, раз в сутки. Инкрементально. Старые снапшоты прореживаются по расписанию, без ручного prune.</p>
+        </div>
+        <div class="step reveal">
+          <span class="n">шаг 03</span>
+          <h3>Проверять восстановление</h3>
+          <p>Ковчег сам раз в неделю поднимает пробное восстановление и сверяет контрольные суммы. Бэкап, который ни разу не восстановили, — не бэкап.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs">
+      <div class="sec-head">
+        <p class="eyebrow">Железо</p>
+        <h2>Ничего лишнего, всё — под одну задачу.</h2>
+      </div>
+      <div class="specs">
+        <div class="spec reveal"><div class="k">4</div><div class="u">отсека 3.5"</div><div class="d">горячая замена, до 88 ТБ сырыми</div></div>
+        <div class="spec reveal"><div class="k">6</div><div class="u">Вт в простое</div><div class="d">пассивное охлаждение, ноль шума</div></div>
+        <div class="spec reveal"><div class="k">2.5</div><div class="u">Гбит/с</div><div class="d">Ethernet + Wi-Fi 6 в резерве</div></div>
+        <div class="spec reveal"><div class="k">15</div><div class="u">минут RPO</div><div class="d">минимальный интервал снапшота</div></div>
+      </div>
+    </section>
+
+    <section id="wait">
+      <div class="wait reveal">
+        <p class="eyebrow">Первая партия · осень 2026</p>
+        <h2>Займите место в очереди.</h2>
+        <p class="lead" style="margin-inline:auto">Без предоплаты. Напишем, когда откроется предзаказ, и первым дадим цену ранней партии.</p>
+        <form id="waitform" novalidate>
+          <label for="email" class="visually-hidden" style="position:absolute;left:-9999px">Электронная почта</label>
+          <input id="email" name="email" type="email" placeholder="you@homelab.local" autocomplete="email" required>
+          <button class="btn" type="submit">В очередь</button>
+        </form>
+        <p class="note">Только письмо о старте предзаказа. Ни рассылок, ни передачи третьим лицам.</p>
+        <p class="ok-msg" id="okmsg" hidden>Готово — вы в списке. Место №<span id="place">128</span>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Ковчег · демо-макет</span>
+    <span>rpo 15м · rto 4м · 3-2-1</span>
+  </footer>
+
+</div>
+<script src="scripts/app.js"></script>
+</body>
+</html>

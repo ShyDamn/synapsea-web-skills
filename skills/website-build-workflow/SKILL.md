@@ -69,6 +69,8 @@ Do not enter phase N+1 with known failures in phase N. If a tradeoff is forced, 
 
 See `references/worked-example.md` — a full pipeline trace on a premium subscription one-pager; every downstream decision traces to the 4-paragraph brief. Use as a few-shot template.
 
+**Shipped demo:** `kovcheg/` at repo root — static waitlist landing (homelab backup box) built end-to-end with this pipeline; open `index.html` locally, screenshots in `preview-*.png`.
+
 ## Anti-patterns
 
 - Starting with a hero component instead of tokens

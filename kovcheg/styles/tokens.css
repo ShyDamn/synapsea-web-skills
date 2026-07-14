@@ -1,0 +1,76 @@
+/* ============================================================
+   tokens.css — Фаза 1 пайплайна.
+   Единственный источник истины для цвета, типографики и ритма.
+   Ни один компонент не содержит сырых hex или произвольных px.
+   ============================================================ */
+
+:root {
+  /* --- Цвет: 7 токенов, HSL. --------------------------------
+     Референс — драйв-бэй в тёмной комнате: холодный петролевый
+     корпус, латунный светодиод, ледяная индикация «здоров».
+     Сознательно НЕ near-black + acid-green (дефолт «терминала»). */
+  --bg-base:       hsl(192 34% 7%);
+  --bg-elevated:   hsl(192 26% 11%);
+  --border-subtle: hsl(192 14% 21%);
+  --text-primary:  hsl(40 28% 94%);
+  --text-mute:     hsl(192 9% 58%);
+  --accent:        hsl(38 62% 56%);
+  --accent-hover:  hsl(38 72% 66%);
+
+  /* Статус — только статус, никогда декор. */
+  --status-ok:     hsl(162 42% 62%);
+  --status-warn:   hsl(28 70% 60%);
+
+  /* --- Типографика: 2 гарнитуры + утилитарная моно. ---------
+     Display — Bricolage Grotesque: характерная, с изломом,
+     не нейтральный носитель текста.
+     Body — IBM Plex Sans: инженерная родословная, спокойная.
+     Mono — IBM Plex Mono: несёт данные (снапшоты, размеры, ID). */
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body:    "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Шкала: 5 размеров, коэффициент ~1.333. */
+  --size-1: clamp(2.6rem, 1.4rem + 4.6vw, 5.2rem);   /* display */
+  --size-2: clamp(1.75rem, 1.2rem + 1.9vw, 2.6rem);  /* section  */
+  --size-3: 1.3125rem;                               /* lead     */
+  --size-4: 1rem;                                    /* body     */
+  --size-5: 0.8125rem;                               /* caption  */
+
+  --leading-tight: 1.04;
+  --leading-snug:  1.28;
+  --leading-body:  1.62;
+
+  --tracking-display: -0.035em;
+  --tracking-body:     0;
+  --tracking-caption:  0.08em;
+
+  /* --- Ритм: 8-point. --------------------------------------- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+
+  --container: 76rem;
+  --section-y: clamp(var(--space-6), 4rem + 4vw, var(--space-8));
+
+  /* --- Моушн: одна кривая на весь проект. ------------------- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+
+  --radius: 2px; /* почти прямой угол — корпус, не карточка */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
